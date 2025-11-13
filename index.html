@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderlust - Demo (with Payment)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Wanderlust</h1>
+    <div class="topbar">
+      <div id="userInfo" class="muted">Not signed in</div>
+      <nav>
+        <a href="#" data-view="home" class="navlink">Home</a>
+        <a href="#" data-view="destinations" class="navlink">Destinations</a>
+        <a href="#" data-view="packages" class="navlink">Packages</a>
+        <a href="#" data-view="bookings" class="navlink">My Bookings</a>
+        <a href="#" data-view="travelvan" class="navlink">🚐 Travel Van</a>
+        <a href="#" data-view="admin" class="navlink">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Home -->
+    <section id="view-home">
+      <div class="banner">Explore the world with Wanderlust — demo prototype</div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>About</h3>
+          <p class="muted">Local demo with Signup/Login, Packages, Payment, Admin Panel using LocalStorage.</p>
+          <div style="margin-top:12px">
+            <button onclick="showView('packages')">Browse Packages</button>
+            <button onclick="showView('signup')" style="background:#444;">Signup</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Top Destinations</h3>
+          <ul id="topDestinations" class="muted"></ul>
+        </div>
+
+        <div class="card">
+          <h3>Admin Login</h3>
+          <p class="muted"><b>nishadpradeep729@gmai.com / 12345</b></p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Destinations -->
+    <section id="view-destinations">
+      <h2>Popular Destinations</h2>
+      <div class="grid" id="destGrid"></div>
+    </section>
+
+    <!-- Packages -->
+    <section id="view-packages">
+      <h2>Travel Packages</h2>
+      
+      <div id="packagesList" class="grid"></div>
+    </section>
+
+    <!-- Package Details -->
+    <section id="view-package-details">
+      <button onclick="showView('packages')" class="small">← Back</button>
+      <div class="card" id="packageDetailsCard" style="margin-top:12px"></div>
+    </section>
+
+    <!-- PAYMENT PAGE -->
+    <section id="view-payment">
+      <button onclick="showView('package-details')" class="small">← Back</button>
+      <div class="card" style="max-width:450px;margin:auto">
+        <h3>Payment</h3>
+        <p id="payPkgName"></p>
+        <h2 id="payAmount"></h2>
+
+        <label>
+          Enter the Name
+          <input id="payName" placeholder="Enter the name">
+        </label>
+
+        <label>
+          Enter the Mobile Number
+          <input id="payMobile" placeholder="Enter the mobile number">
+        </label>
+
+        <label>
+          Select Payment Method
+          <select id="payMethod">
+            <option>UPI</option>
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>Net Banking</option>
+          </select>
+        </label>
+
+        <label>
+          Enter Payment ID / UPI Ref No
+          <input id="payRef" placeholder="TXN / UPI Ref">
+        </label>
+        <br>
+
+        <button onclick="completePayment()">Pay & Confirm Booking</button>
+      </div>
+    </section>
+
+    <!-- Signup -->
+    <section id="view-signup">
+      <div class="card" style="max-width:480px;margin:auto">
+        <h3>Create Account</h3>
+        <div id="signupMsg" class="muted"></div>
+
+        <label>Name <input id="su_name" type="text"></label>
+        <label>Email <input id="su_email" type="email"></label>
+        <label>Password <input id="su_password" type="password"></label>
+        <label>Role 
+          <select id="su_role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+
+        <div style="margin-top:10px">
+          <button onclick="signup()">Signup</button>
+          <button onclick="showView('login')" style="background:#444">Login</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login -->
+    <section id="view-login" class="hidden">
+      <div class="card" style="max-width:420px;margin:auto">
+        <h3>Login</h3>
+        <div id="loginMsg" class="muted"></div>
+
+        <label>
+          Email
+          <input id="li_email" type="email" placeholder="Enter Email" autocomplete="email">
+        </label>
+
+        <label>
+          Password
+          <input id="li_password" type="password" placeholder="Enter Password" autocomplete="current-password">
+        </label>
+
+        <div style="margin-top:10px; display:flex; gap:10px;">
+          <button onclick="login()">Login</button>
+          <button onclick="showView('signup')" style="background:#444">Create account</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Bookings -->
+    <section id="view-bookings">
+      <h2>My Bookings</h2>
+      <button onclick="clearOldBookings()" style="background:#c0392b;margin-bottom:10px">Clear Old Bookings</button>
+      <div id="bookingsArea"></div>
+    </section>
+
+    Travel Van
+    <section id="view-travelvan">
+      <h2>🚐 Wanderlust Traveling Cars</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80" alt="Range Rover" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Range Rover</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$1,500/km</p>
+          <p class="muted">Luxury SUV for comfortable travel</p>
+          <button onclick="bookCar('Range Rover', 1500, 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80')">Book Now</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" alt="BMW" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>BMW</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$1,800/km</p>
+          <p class="muted">Premium sedan for business trips</p>
+          <button onclick="bookCar('BMW', 1800, 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80')">Book Now</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=90" alt="Audi" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Audi</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$1,600/km</p>
+          <p class="muted">Elegant car for city tours</p>
+          <button onclick="bookCar('Audi', 1600, 'https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=90')">Book Now</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80" alt="Mercedes" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Mercedes-Benz</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$1,200/km</p>
+          <p class="muted">Luxury sedan for premium experience</p>
+          <button onclick="bookCar('Mercedes-Benz', 1200, 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80')">Book Now</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" alt="Tesla" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Tesla Model S</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$1,500/km</p>
+          <p class="muted">Electric luxury for eco-friendly travel</p>
+          <button onclick="bookCar('Tesla Model S', 1500, 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80')">Book Now</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" alt="Toyota" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Toyota Fortuner</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$900/km</p>
+          <p class="muted">Spacious SUV for family trips</p>
+          <button onclick="bookCar('Toyota Fortuner', 900, 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80')">Book Now</button>
+        </div>
+      </div>
+    </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

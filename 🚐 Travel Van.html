@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚐 Travel Van - Wanderlust</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Wanderlust</h1>
+    <div class="topbar">
+      <nav>
+        <a href="index.html">← Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="view-travelvan">
+      <h2>🚐 Wanderlust Traveling Cars</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80" alt="Range Rover" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Range Rover</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$12,500</p>
+          <p class="muted">Luxury SUV for comfortable travel</p>
+          <button onclick="bookCar('Range Rover', 12500)">Book</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" alt="BMW" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>BMW</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$11,800</p>
+          <p class="muted">Premium sedan for business trips</p>
+          <button onclick="bookCar('BMW', 11800)">Book</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=90" alt="Audi" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Audi</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$10,900</p>
+          <p class="muted">Elegant car for city tours</p>
+          <button onclick="bookCar('Audi', 10900)">Book</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80" alt="Mercedes" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Mercedes-Benz</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$13,200</p>
+          <p class="muted">Luxury sedan for premium experience</p>
+          <button onclick="bookCar('Mercedes-Benz', 13200)">Book</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" alt="Tesla" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Tesla Model S</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$14,500</p>
+          <p class="muted">Electric luxury for eco-friendly travel</p>
+          <button onclick="bookCar('Tesla Model S', 14500)">Book</button>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" alt="Toyota" style="width:100%;height:180px;object-fit:cover;border-radius:8px">
+          <h3>Toyota Fortuner</h3>
+          <p style="font-size:18px;font-weight:bold;color:#11888a;margin:5px 0">$9,500</p>
+          <p class="muted">Spacious SUV for family trips</p>
+          <button onclick="bookCar('Toyota Fortuner', 9500)">Book</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>Wanderlust Demo • Travel Van • Premium Cars</footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Car booking function
+    function bookCar(carName, price) {
+      // Check if user is logged in
+      const user = lsGet('currentUser', null);
+      if (!user) {
+        alert('Please login first to book a car!');
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      const name = prompt(`Booking ${carName}\n\nEnter your name:`, user.name);
+      if (!name) return;
+      
+      const mobile = prompt('Enter your mobile number:');
+      if (!mobile) return;
+      
+      const days = prompt('How many days do you need the car?', '1');
+      if (!days || parseInt(days) <= 0) return;
+      
+      const totalPrice = price * parseInt(days);
+      
+      const confirmBooking = window.confirm(
+        `Booking Summary:\n\n` +
+        `Car: ${carName}\n` +
+        `Name: ${name}\n` +
+        `Mobile: ${mobile}\n` +
+        `Days: ${days}\n` +
+        `Price per day: $${price.toLocaleString()}\n` +
+        `Total: $${totalPrice.toLocaleString()}\n\n` +
+        `Confirm booking?`
+      );
+      
+      if (confirmBooking) {
+        // Save booking to localStorage
+        const bookings = lsGet('bookings', []);
+        const newBooking = {
+          id: Date.now(),
+          carName: carName,
+          carPrice: price,
+          carDays: parseInt(days),
+          totalPrice: totalPrice,
+          customerName: name,
+          customerMobile: mobile,
+          userId: user.id,
+          userName: user.name,
+          userEmail: user.email,
+          status: 'confirmed',
+          createdAt: new Date().toISOString()
+        };
+        
+        bookings.push(newBooking);
+        lsSet('bookings', bookings);
+        
+        alert(`✅ Booking Confirmed!\n\nYour ${carName} is booked for ${days} days.\nTotal: $${totalPrice.toLocaleString()}\n\nThank you, ${name}!`);
+      }
+    }
+  </script>
+</body>
+</html>
